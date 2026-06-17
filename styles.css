@@ -1,0 +1,208 @@
+:root {
+  --primary-color: #2e3b4e;
+  --secondary-color: #4a90e2;
+  --accent-color: #e94e77;
+  --background-color: #f5f7fa;
+  --text-color: #333;
+  --border-color: #ddd;
+  --hover-bg-color: #ecf0f1;
+  --hover-text-color: #2c3e50;
+  
+  /* Typography */
+  --font-family: 'Arial', sans-serif;
+  --heading-font-size: 1.5rem;
+  --body-font-size: 1rem;
+  --small-font-size: 0.875rem;
+  
+  /* Spacing */
+  --padding: 16px;
+  --margin: 16px;
+  --border-radius: 4px;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-family);
+  font-size: var(--body-font-size);
+  color: var(--text-color);
+  background-color: var(--background-color);
+  line-height: 1.6;
+  transition: background-color 0.3s ease;
+}
+
+/* Application Shell */
+.topbar {
+  background-color: var(--primary-color);
+  color: white;
+  padding: var(--padding);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.topbar h1 {
+  margin: 0;
+  font-size: var(--heading-font-size);
+}
+
+.topbar-nav a {
+  color: white;
+  text-decoration: none;
+  margin-left: var(--margin);
+  font-size: var(--small-font-size);
+  transition: color 0.3s ease;
+}
+
+.topbar-nav a:hover, .topbar-nav a:focus {
+  color: var(--hover-text-color);
+}
+
+.sidebar {
+  background-color: var(--primary-color);
+  color: white;
+  padding: var(--padding);
+  width: 200px;
+  height: 100vh;
+  position: fixed;
+  top: 0;
+  left: 0;
+  overflow-y: auto;
+}
+
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+}
+
+.sidebar ul li {
+  margin: var(--margin) 0;
+}
+
+.sidebar ul li a {
+  color: white;
+  text-decoration: none;
+  font-size: var(--small-font-size);
+  transition: background-color 0.3s ease;
+}
+
+.sidebar ul li a:hover, .sidebar ul li a:focus {
+  background-color: var(--hover-bg-color);
+}
+
+.content {
+  margin-left: 220px;
+  padding: var(--padding);
+}
+
+/* View Sections */
+section {
+  margin-bottom: var(--margin);
+  padding: var(--padding);
+  background-color: white;
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  transition: box-shadow 0.3s ease;
+}
+
+section:hover, section:focus {
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+h2 {
+  font-size: var(--heading-font-size);
+  color: var(--text-color);
+}
+
+/* Analytics View */
+.filter-controls {
+  margin-bottom: var(--margin);
+}
+
+#analytics-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+#analytics-table th, #analytics-table td {
+  border: 1px solid var(--border-color);
+  padding: var(--padding);
+  text-align: left;
+}
+
+#analytics-table th {
+  background-color: var(--secondary-color);
+  color: white;
+}
+
+#analytics-table tbody tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+#analytics-table tbody tr:hover {
+  background-color: var(--hover-bg-color);
+}
+
+/* Forecasting View */
+.forecasting-controls {
+  margin-bottom: var(--margin);
+}
+
+#staffing-slider {
+  width: 100%;
+  cursor: pointer;
+}
+
+#staffing-slider:focus {
+  outline: 2px solid var(--accent-color);
+}
+
+#forecast-chart {
+  display: block;
+  margin: 0 auto;
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  background-color: white;
+}
+
+/* Settings View */
+section#view-settings {
+  text-align: center;
+}
+
+button {
+  background-color: var(--secondary-color);
+  color: white;
+  border: none;
+  padding: var(--padding);
+  border-radius: var(--border-radius);
+  transition: background-color 0.3s ease;
+}
+
+button:hover, button:focus {
+  background-color: var(--accent-color);
+  outline: none;
+}
+
+button:active {
+  background-color: var(--primary-color);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  :root {
+    --padding: 12px;
+    --margin: 12px;
+  }
+
+  .sidebar {
+    width: 150px;
+  }
+
+  .content {
+    margin-left: 170px;
+  }
+
+  h2 {
+    font-size: 1.25rem;
+  }
+}

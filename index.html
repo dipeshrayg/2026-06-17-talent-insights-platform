@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Workforce analytics and forecasting platform providing insights into staffing levels and departmental data.">
+  <link rel="stylesheet" href="styles.css">
+  <title>Talent Insights Platform</title>
+</head>
+<body>
+  <div id="app">
+    <!-- Persistent application shell -->
+    <header class="topbar">
+      <h1>Talent Insights Platform</h1>
+      <nav class="topbar-nav">
+        <a href="#overview">Overview</a>
+        <a href="#analytics">Analytics</a>
+        <a href="#forecasting">Forecasting</a>
+        <a href="#settings">Settings</a>
+      </nav>
+    </header>
+    <aside class="sidebar" role="navigation">
+      <ul>
+        <li><a href="#overview">Overview</a></li>
+        <li><a href="#analytics">Analytics</a></li>
+        <li><a href="#forecasting">Forecasting</a></li>
+        <li><a href="#settings">Settings</a></li>
+      </ul>
+    </aside>
+
+    <!-- Views -->
+    <main class="content" role="main">
+      <section id="view-overview">
+        <h2>Overview</h2>
+        <p>Welcome to the Talent Insights Platform. Use the navigation to explore workforce analytics and forecasting features.</p>
+        <p>Initial Data Visualization:</p>
+        <canvas id="initial-chart" width="800" height="400" aria-label="Department distribution chart"></canvas>
+      </section>
+
+      <section id="view-analytics">
+        <h2>Analytics</h2>
+        <div class="filter-controls">
+          <label for="department-filter">Filter by Department:</label>
+          <select id="department-filter" aria-label="Filter by department">
+            <option value="all" selected>All</option>
+            <option value="engineering">Engineering</option>
+            <option value="marketing">Marketing</option>
+            <option value="hr">HR</option>
+          </select>
+        </div>
+        <button id="analyze-button" aria-label="Analyze data">Analyze</button>
+        <table id="analytics-table" aria-label="Analytics data table">
+          <thead>
+            <tr>
+              <th scope="col">Name</th>
+              <th scope="col">Department</th>
+              <th scope="col">Role</th>
+              <th scope="col">Tenure (Years)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Dynamic data rows will be populated by app.js -->
+          </tbody>
+        </table>
+      </section>
+
+      <section id="view-forecasting">
+        <h2>Forecasting</h2>
+        <div class="forecasting-controls">
+          <label id="staffing-slider-label" for="staffing-slider">Staffing Level: <span id="staffing-value">100</span>%</label>
+          <input type="range" id="staffing-slider" min="50" max="200" value="100" aria-labelledby="staffing-slider-label staffing-value" aria-valuemin="50" aria-valuemax="200" aria-valuenow="100">
+          <button id="reset-button" aria-label="Reset staffing level">Reset</button>
+          <button id="randomize-button" aria-label="Apply random staffing level">Randomize</button>
+        </div>
+        <canvas id="forecast-chart" width="800" height="400" aria-label="Staffing level forecast chart"></canvas>
+      </section>
+
+      <section id="view-settings">
+        <h2>Settings</h2>
+        <p>Configure your experience here.</p>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
